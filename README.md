@@ -1,88 +1,126 @@
 # SkillOS
 
-SkillOS is an enterprise-grade **Continuous Agentic Skills Framework**. It acts as the definitive "operating system" for AI coding agents. 
+SkillOS is an enterprise-grade **Continuous Agentic Skills Framework**. It acts as the definitive "operating system" for your AI coding agents, built on top of a set of composable skills and highly authoritative instructions that make sure your agent uses them.
 
-Built upon the foundations of the **Superpowers methodology**, **Andrej Karpathy's LLM Coding Guidelines**, and **Claude Code operational standards**, SkillOS enforces discipline, limits hallucinations, and hyper-optimizes context window usage.
+## Quickstart
 
-## 🏗 The 6-Pillar Enterprise Architecture
+Give your agent an Operating System: [Gemini CLI](#gemini-cli), [Claude Code](#claude-code), [Cursor](#cursor), [Copilot CLI](#github-copilot-cli).
 
-1. **SkillOS Bootstrapper (Zero-Touch Hook)**
-   Native IDE integrations (e.g., via MCP server settings) that silently trigger the background state manager, ensuring the AI operates within the framework immediately without manual prompting.
+## How it works
 
-2. **Methodology Engine (Strict State Machine)**
-   A rigidly enforced state machine (`1_Brainstorming` -> `2_Planning` -> `3_TDD_Execution` -> `4_Review`). The AI is cryptographically and logically blocked from writing application code until Brainstorming and Planning are signed off.
+It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it respects the **SkillOS Bootstrapper** and hooks into the **Methodology Engine**.
 
-3. **JIT Context Kernel (Ultra-Lean Memory)**
-   A background daemon (`scripts/indexer.py`) maintains a lightweight `SKILL_CATALOG.json`. The AI reads only this catalog to dynamically inject the skills it needs, preventing context window bloat.
+SkillOS enforces a strict state machine. The agent is logically and cryptographically blocked from writing application code until the **Brainstorming** and **Planning** phases are signed off. 
 
-4. **Telemetry & Core Memory (Audit Logging)**
-   All AI executions are wrapped in a Python decorator (`@audit_logger`). Executions, errors, and statuses are logged and instantly condensed into a lightweight `.agent/memory/project_state.md`.
+It heavily emphasizes **Andrej Karpathy's LLM Coding Guidelines**:
+- Think Before Coding
+- Simplicity First
+- Surgical Changes
+- Goal-Driven Execution
 
-5. **Zero-Dependency Fallback (Graceful Degradation)**
-   The system supports dual-mode workflows. If advanced Python utilities are unavailable, the AI falls back to strict, sequential native IDE commands (e.g., listing directories before selectively reading).
+Once you say "go", it leverages the **JIT Context Kernel** to dynamically load only the skills it needs (Progressive Disclosure) preventing context window bloat. The system continuously runs an `@audit_logger` telemetry to document the agent's actions into a lightweight project memory file.
 
-6. **The "Superpowers" Performance & Stability Standard**
-   - **Anti-Looping:** If an autonomous terminal command fails 2 times consecutively, the AI must halt and request human intervention.
-   - **TDD Enforcement:** The framework strictly demands the Red-Green-Refactor cycle.
-   - **Production-Grade Scripting:** All internal scripts utilize standard logging, `try/except` blocks, and explicit exit codes.
+If your agent runs a terminal command that fails two times consecutively, the built-in **Anti-Looping Failsafe** will force it to halt and request human intervention. Your coding agent doesn't just write code; it operates with surgical discipline.
 
-## 🧠 Global AI Directives (The Karpathy Rules)
+## Installation
 
-All AI agents operating in SkillOS are bound by a global `GEMINI.md` file that enforces four core principles:
+Installation differs by harness. The framework is designed as a portable, cross-platform extension.
 
-1. **Think Before Coding:** State assumptions explicitly. Manage confusion and ask for clarification rather than guessing.
-2. **Simplicity First:** Write the minimum code required to solve the problem. Zero speculative engineering or "just in case" abstractions.
-3. **Surgical Changes:** Isolate impact. Do not refactor adjacent, unbroken code. Touch only what is necessary.
-4. **Goal-Driven Execution:** Transform imperative instructions into verifiable goals (e.g., writing a test first, then making it pass).
+### Gemini CLI
 
-## 🛠 Creating New Skills
+SkillOS can be installed directly as a Gemini extension:
 
-SkillOS adheres to the **Agent Skills Framework Standard**. To create a new skill:
-1. Create a new folder in `skills/`.
-2. Add a `SKILL.md` file containing YAML frontmatter (`name`, `description`).
-3. Write authoritative, imperative instructions for the workflow.
-4. Run `python scripts/indexer.py` to rebuild the JIT Context Kernel.
-
-For more details, see the `skills/meta/skill_creator.md` skill.
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Python 3.x installed on your system.
-- An AI Coding Agent (e.g., Gemini CLI, Claude Code, Cursor) that respects `GEMINI.md` / `CLAUDE.md` workspace instructions.
-
-### Installation & Setup
-
-SkillOS is designed as a portable, cross-platform extension. It can be installed directly into your AI agent's environment.
-
-**For Gemini CLI:**
 ```bash
 gemini extensions install https://github.com/naravid19/skill-os
 ```
 
-**For Claude Code / Cursor:**
+- Update later:
+  ```bash
+  gemini extensions update skill-os
+  ```
+
+### Claude Code
+
 1. Clone the repository into your global or local tools directory:
    ```bash
    git clone https://github.com/naravid19/skill-os
    cd skill-os
    ```
-2. The framework includes native `.claude-plugin/` and `.cursor-plugin/` configuration folders to automatically wire up the instructions.
+2. The framework includes a native `.claude-plugin/` configuration folder. Claude Code will automatically wire up the instructions.
 
-3. **Initialize the JIT Catalog:**
-   Run the indexer to scan all local and external skills and generate the `SKILL_CATALOG.json` file. The AI agent needs this file to load skills efficiently.
+### Cursor
+
+1. Clone the repository into your project directory:
    ```bash
-   npm run index # (or python scripts/indexer.py)
+   git clone https://github.com/naravid19/skill-os
+   cd skill-os
    ```
+2. The framework includes a native `.cursor-plugin/` configuration folder. Open Cursor Agent chat and the rules will automatically apply.
 
-### 💻 Usage
+### GitHub Copilot CLI
 
-**For Developers / Humans:**
-You don't need to manually run much! Just open the project in your favorite AI-powered IDE or CLI. The framework operates automatically:
-1. When your AI agent connects to this workspace, it will automatically read the `GEMINI.md` file, locking it into the strict SkillOS methodology (Karpathy Rules).
-2. The agent will read `SKILL_CATALOG.json` to discover available capabilities without flooding its context window.
-3. Simply prompt your AI to start a task, and watch it adhere to the Brainstorming -> Planning -> TDD workflow.
+SkillOS hooks natively support Copilot CLI context injection. Ensure you have the `COPILOT_CLI` environment variable configured and run the `session-start` hook.
 
-**For AI Agents (Under the hood):**
-- The AI checks `.agent/memory/project_state.md` to determine the current project phase.
-- It transitions states by executing the internal state machine: `python scripts/state_manager.py`.
-- Every action the AI takes is recorded via the `@audit_logger` ensuring full telemetry.
+---
+
+## 🛠 Initialization (Required for all platforms)
+
+After installing/cloning, you must initialize the **JIT Catalog**.
+Run the indexer to scan all local and external skills and generate the `SKILL_CATALOG.json` file. The AI agent needs this file to load skills efficiently.
+
+```bash
+python scripts/indexer.py
+# Or use `py scripts/indexer.py` on Windows
+```
+
+*(Optional) Configure External Skills:*
+If you have a centralized folder for agent skills outside this project, set the environment variable so the indexer can find them:
+- **Windows (PowerShell):** `$env:SKILLOS_EXTERNAL_DIRS="C:\path\to\your\external\skills"`
+- **macOS/Linux:** `export SKILLOS_EXTERNAL_DIRS="/path/to/your/external/skills"`
+
+## The Basic Workflow
+
+1. **1_Brainstorming** - Activates before writing code. Refines rough ideas through questions, explores alternatives, and presents design in sections for validation.
+2. **2_Planning** - Activates with approved design. Breaks work into bite-sized tasks. Every task has exact file paths, complete code, and verification steps.
+3. **3_TDD_Execution** - Enforces RED-GREEN-REFACTOR. The agent must write a failing test, watch it fail, write minimal code to pass it, and commit.
+4. **4_Review** - Activates when tasks complete. Verifies tests and cleans up the workspace.
+
+**The agent checks for relevant skills before any task.** Mandatory workflows, not suggestions.
+
+## What's Inside
+
+### Core Architecture
+- **Hooks (`hooks/`)** - Cross-platform polyglot wrappers (`run-hook.cmd`) that inject JSON context into Claude, Cursor, and Copilot on startup.
+- **Scripts (`scripts/`)** - Background daemons including the `state_manager`, `indexer` (JIT Context Kernel), and `memory_manager` (Audit Telemetry).
+- **Skills (`skills/`)** - The repository of authoritative commands, utilizing Progressive Disclosure.
+
+### Skills Library
+- **skill-creator** - Create new skills following the Agent Skills Framework best practices.
+- **planning** - Enforces TDD and the anti-looping rules.
+
+## Philosophy
+
+- **Test-Driven Development** - Write tests first, always.
+- **Systematic over ad-hoc** - Process over guessing.
+- **Complexity reduction** - Simplicity as primary goal.
+- **Evidence over claims** - Verify before declaring success.
+
+## Contributing
+
+The general contribution process for SkillOS is below:
+
+1. Fork the repository
+2. Switch to the `dev` branch
+3. Create a branch for your work
+4. Follow the `skill-creator` skill for creating and testing new and modified skills
+5. Submit a PR.
+
+## License
+
+MIT License - see `package.json` for details.
+
+## Community
+
+Built and maintained by **Naravid** (narawit.chuchuay@gmail.com).
+
+- **GitHub Repository**: https://github.com/naravid19/skill-os
