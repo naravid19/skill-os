@@ -7,8 +7,9 @@ import sys
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-LOG_DIR = ".agent/logs"
-MEMORY_FILE = ".agent/memory/project_state.md"
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+LOG_DIR = os.path.join(PROJECT_ROOT, ".agent", "logs")
+MEMORY_FILE = os.path.join(PROJECT_ROOT, ".agent", "memory", "project_state.md")
 
 os.makedirs(LOG_DIR, exist_ok=True)
 os.makedirs(os.path.dirname(MEMORY_FILE), exist_ok=True)
@@ -40,7 +41,7 @@ def audit_logger(func):
         }
         
         try:
-            with open(log_path, 'w') as f:
+            with open(log_path, 'w', encoding='utf-8') as f:
                 json.dump(log_entry, f, indent=2)
         except Exception as write_err:
             logging.error(f"Failed to write audit log: {write_err}")
@@ -65,7 +66,7 @@ def update_project_state(log_entry):
     state_content += "\n"
     
     try:
-        with open(MEMORY_FILE, 'a') as f:
+        with open(MEMORY_FILE, 'a', encoding='utf-8') as f:
             f.write(state_content)
     except Exception as e:
         logging.error(f"Failed to update project state: {e}")

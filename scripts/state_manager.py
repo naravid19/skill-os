@@ -5,9 +5,11 @@ from memory_manager import audit_logger
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
 class SkillOSStateMachine:
     STATES = ["1_Brainstorming", "2_Planning", "3_TDD_Execution", "4_Review"]
-    STATE_FILE = ".agent/memory/current_state.txt"
+    STATE_FILE = os.path.join(PROJECT_ROOT, ".agent", "memory", "current_state.txt")
     
     def __init__(self):
         os.makedirs(os.path.dirname(self.STATE_FILE), exist_ok=True)
@@ -15,14 +17,14 @@ class SkillOSStateMachine:
 
     def _load_state(self):
         if os.path.exists(self.STATE_FILE):
-            with open(self.STATE_FILE, 'r') as f:
+            with open(self.STATE_FILE, 'r', encoding='utf-8') as f:
                 return f.read().strip()
         # Default state
         return self.STATES[0]
         
     def _save_state(self, state):
         try:
-            with open(self.STATE_FILE, 'w') as f:
+            with open(self.STATE_FILE, 'w', encoding='utf-8') as f:
                 f.write(state)
             self.current_state = state
         except Exception as e:

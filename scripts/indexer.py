@@ -5,16 +5,17 @@ import logging
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-CATALOG_PATH = "SKILL_CATALOG.json"
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+CATALOG_PATH = os.path.join(PROJECT_ROOT, "SKILL_CATALOG.json")
 
 def rebuild_index(skill_dirs=None):
     """Scans the skills directory and rebuilds the SKILL_CATALOG.json"""
     if skill_dirs is None:
-        skill_dirs = ["skills"]
+        skill_dirs = [os.path.join(PROJECT_ROOT, "skills")]
         # Allow injecting external directories via environment variable to protect personal data
         env_dirs = os.environ.get("SKILLOS_EXTERNAL_DIRS")
         if env_dirs:
-            skill_dirs.extend(env_dirs.split(","))
+            skill_dirs.extend([d.strip() for d in env_dirs.split(",") if d.strip()])
 
     catalog = {}
     
@@ -30,7 +31,7 @@ def rebuild_index(skill_dirs=None):
                     skill_name = os.path.splitext(file)[0]
                     
                     # Avoid adding non-skills like README.md
-                    if skill_name.lower() in ['readme', 'gemini', 'claude']:
+                    if skill_name.lower() in ['readme', 'gemini', 'claude', 'agents']:
                         continue
                         
                     catalog[skill_name] = {
@@ -40,7 +41,7 @@ def rebuild_index(skill_dirs=None):
                     }
                 
     try:
-        with open(CATALOG_PATH, 'w') as f:
+        with open(CATALOG_PATH, 'w', encoding='utf-8') as f:
             json.dump(catalog, f, indent=2)
         logging.info("Skill catalog rebuilt successfully.")
     except Exception as e:
@@ -50,7 +51,7 @@ def rebuild_index(skill_dirs=None):
 def get_top_skills(query, max_skills=3):
     """Retrieves up to 3 relevant skills based on query (simulated JIT)."""
     try:
-        with open(CATALOG_PATH, 'r') as f:
+        with open(CATALOG_PATH, 'r', encoding='utf-8') as f:
             catalog = json.load(f)
     except FileNotFoundError:
         logging.error("Catalog not found. Please rebuild index.")
