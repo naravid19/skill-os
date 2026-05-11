@@ -1,0 +1,16 @@
+# Environments
+.env
+
+# Agent Memory & Logs
+.agent/
+
+# Generated Catalogs
+SKILL_CATALOG.json
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Testing (Ignored to prevent accidental commits of personal info and test execution data)
+tests/

@@ -1,0 +1,8 @@
+{
+  "gemini.mcp.servers": {
+    "skill-os-bootstrapper": {
+      "command": "python",
+      "args": ["${workspaceFolder}/scripts/state_manager.py", "--bootstrap"]
+    }
+  }
+}

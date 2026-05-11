@@ -1,0 +1,7 @@
+{
+  "name": "skill-os",
+  "description": "An enterprise-grade Continuous Agentic Skills Framework and operating system for AI coding agents.",
+  "version": "1.0.0",
+  "repository": "https://github.com/naravid19/skill-os",
+  "contextFileName": "GEMINI.md"
+}

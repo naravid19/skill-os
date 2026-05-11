@@ -1,0 +1,14 @@
+{
+  "name": "skill-os",
+  "version": "1.0.0",
+  "description": "Continuous Agentic Skills Framework",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/naravid19/skill-os.git"
+  },
+  "scripts": {
+    "index": "python scripts/indexer.py",
+    "test": "python tests/test_skill_os.py"
+  }
+}
