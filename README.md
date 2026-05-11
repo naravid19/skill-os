@@ -121,6 +121,6 @@ MIT License - see `package.json` for details.
 
 ## Community
 
-Built and maintained by **Naravid** (narawit.chuchuay@gmail.com).
+Built and maintained by **Naravid**.
 
 - **GitHub Repository**: https://github.com/naravid19/skill-os

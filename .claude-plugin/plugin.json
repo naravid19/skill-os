@@ -3,8 +3,7 @@
   "description": "Continuous Agentic Skills Framework enforcing TDD, Anti-Looping, and strict state machine workflows.",
   "version": "1.0.0",
   "author": {
-    "name": "Naravid",
-    "email": "narawit.chuchuay@gmail.com"
+    "name": "Naravid"
   },
   "homepage": "https://github.com/naravid19/skill-os",
   "repository": "https://github.com/naravid19/skill-os",
